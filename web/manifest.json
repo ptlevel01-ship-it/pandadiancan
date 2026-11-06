@@ -1,0 +1,25 @@
+{
+  "name": "云贝餐饮",
+  "short_name": "云贝餐饮",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#f7f7f7",
+  "theme_color": "#007a53",
+  "description": "云贝餐饮用户点餐与会员服务",
+  "orientation": "portrait-primary",
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "purpose": "any",
+      "type": "image/png",
+      "src": "icons/Icon-192.png",
+      "sizes": "192x192"
+    },
+    {
+      "purpose": "any",
+      "type": "image/png",
+      "src": "icons/Icon-1024.png",
+      "sizes": "1024x1024"
+    }
+  ]
+}
