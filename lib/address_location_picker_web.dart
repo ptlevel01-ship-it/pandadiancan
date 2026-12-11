@@ -1,6 +1,6 @@
 import 'dart:async';
 import 'dart:html' as html;
-import 'dart:js_util' as js_util;
+import 'dart:js_interop' as js_interop;
 import 'dart:ui_web' as ui_web;
 
 import 'package:flutter/material.dart';
@@ -41,13 +41,13 @@ class _TencentAddressPickerState extends State<_TencentAddressPicker> {
   void initState() {
     super.initState();
     viewType = 'yunbei-address-picker-${_addressPickerViewId++}';
-    final locator = Uri.https('apis.map.qq.com', '/tools/locpicker', {
-      'search': '1',
-      'type': '1',
-      'key': widget.mapKey,
-      'referer': 'ybwmV3app',
-      'coord': widget.initialCoordinates,
-    });
+    final locator = Uri.parse(
+      'https://apis.map.qq.com/tools/locpicker'
+      '?search=1&type=1'
+      '&key=${Uri.encodeQueryComponent(widget.mapKey)}'
+      '&referer=ybwmV3app'
+      '${widget.initialCoordinates.trim().isNotEmpty ? '&coord=${widget.initialCoordinates.trim()}' : ''}',
+    );
     frame = html.IFrameElement()
       ..src = locator.toString()
       ..style.border = '0'
@@ -59,7 +59,11 @@ class _TencentAddressPickerState extends State<_TencentAddressPicker> {
 
   void _onMessage(html.MessageEvent event) {
     if (event.origin != 'https://apis.map.qq.com') return;
-    final value = js_util.dartify(event.data);
+    // The picker can emit an initial empty message while its iframe loads.
+    // Guard it before converting from JS to Dart so it cannot crash the page.
+    final data = event.data;
+    if (data == null) return;
+    final value = (data as js_interop.JSAny).dartify();
     if (value is! Map || value['module'] != 'locationPicker') return;
     final point = value['latlng'];
     final coordinates = point is Map ? point : const <String, dynamic>{};

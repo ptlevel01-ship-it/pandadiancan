@@ -101,6 +101,24 @@ class _YunbeiAppState extends State<YunbeiApp> {
           ),
         ),
         navigatorObservers: [web_history.observer],
+        builder: (context, child) => Stack(
+          fit: StackFit.expand,
+          children: [
+            if (child != null) child,
+            Positioned(
+              right: 12,
+              bottom: 112,
+              child: SafeArea(
+                child: _LanguageSettingsButton(
+                  language: language,
+                  onPressed: () => navigatorKey.currentState?.push(
+                    MaterialPageRoute(builder: (_) => const LanguagePage()),
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
         home: (kIsWeb && (_initialWebSourceRoute?.isNotEmpty ?? false))
             ? WebRouteEntryPage(sourceRoute: _initialWebSourceRoute!)
             : (Uri.base.queryParameters['couponGiftId']?.isNotEmpty ?? false)
@@ -17312,6 +17330,50 @@ class _ApiSettingsPageState extends State<ApiSettingsPage> {
       ),
     );
   }
+}
+
+class _LanguageSettingsButton extends StatelessWidget {
+  const _LanguageSettingsButton({
+    required this.language,
+    required this.onPressed,
+  });
+
+  final LanguageController language;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) => Material(
+    color: Colors.white,
+    elevation: 6,
+    shadowColor: const Color(0x55000000),
+    shape: const StadiumBorder(),
+    child: InkWell(
+      onTap: onPressed,
+      customBorder: const StadiumBorder(),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Icon(
+              Icons.language_outlined,
+              size: 20,
+              color: Color(0xff007a53),
+            ),
+            const SizedBox(width: 7),
+            Text(
+              '${language.text('language')} / Bahasa Indonesia',
+              style: const TextStyle(
+                color: Color(0xff006747),
+                fontSize: 14,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ],
+        ),
+      ),
+    ),
+  );
 }
 
 class LanguagePage extends StatelessWidget {

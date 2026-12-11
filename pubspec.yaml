@@ -30,5 +30,15 @@ flutter:
   assets:
     - assets/
     - assets/tabbar/
+    - assets/source/
+  fonts:
+    - family: NotoSansSC
+      fonts:
+        - asset: assets/source/NotoSansSC-VF.ttf
+    - family: ybIcon
+      fonts:
+        - asset: assets/source/yb_iconfont.ttf
+    - family: sourceIcon
+      fonts:
+        - asset: assets/source/source_iconfont.ttf
   generate: true
-
